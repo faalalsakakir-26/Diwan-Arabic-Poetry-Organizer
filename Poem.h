@@ -47,32 +47,32 @@ class Poem{
          this-> IsItMuallaqat = IsItMuallaqat ;
     }
 
-string eraToString(){
+string eraToString() const{
    switch(era){
    case Era::Alabasi:
-   return "العباسي";
+   return "Alabasi";
 
    case Era::Alandlsi:
-   return "الأندلسي";
+   return "Alandlsi";
 
    case Era::Jahiliy:
-   return "الجاهلي";
+   return "AL-Jahiliy";
    
    case Era::Nabataean:
-   return "النبطي";
+   return "Nabataean";
    
    case Era::TheEarlyIslamicPeriod:
-   return "صدر الإسلام";
+   return "The Early Islamic Period";
 
    case Era::Modern:
-   return "الحديث";
+   return "Modern";
 
    default :
    return "UnKnown";
 
    }}
 
-string statusToString(){
+string statusToString() const{
 
 switch(memorizationStatus){
 
