@@ -4,6 +4,8 @@
 #include <sstream>
 #include <vector>
 #include "Poem.h"
+#include <algorithm>
+#include <cctype>
 using namespace std;
 
 const string ERA_NAMES[]={ "Abbasid","Andalusian","Nabataean","Jahili","Early Islamic","Modern" };
@@ -72,6 +74,91 @@ for(size_t i=0;i<poems.size();i++){
 }
 cout<<"Total poems :"<< poems.size()<<"\n";
 }
+
+string toLowerCase(string str) {
+    for (char &c : str) {
+        c = tolower(c);
+    }
+    return str;
+}
+
+void printPoem(const Poem& p) {
+    cout << "-----------------------------------\n";
+    cout << "Title: " << p.Title << "\n";
+    cout << "Poet: " << p.NameOfPoem << "\n";
+    cout << "Era: " << p.eraToString() << "\n";
+    cout << "Meter: " << p.PoeticMeter << "\n";
+    cout << "Rhyme: " << p.Rhyme << "\n";
+    cout << "Lines: " << p.NumberOfVerses << "\n";
+    cout << "Muallaqa: " << (p.IsItMuallaqat ? "Yes" : "No") << "\n";
+    cout << "Status: " << p.statusToString() << "\n";
+    cout << "-----------------------------------\n";
+}
+
+void searchByPoet(const vector<Poem>& poems) {
+    string searchName = readText("Enter poet name to search: ");
+    string target = toLowerCase(searchName);
+    bool found = false;
+
+    for (size_t i = 0; i < poems.size(); i++) {
+        if (toLowerCase(poems[i].NameOfPoem).find(target) != string::npos) {
+            printPoem(poems[i]);
+            found = true;
+        }
+    }
+    if (!found) {
+        cout << "No poems found for this poet.\n";
+    }
+}
+
+void searchByMeter(const vector<Poem>& poems) {
+    string searchMeter = readText("Enter meter (Bahr) to search: ");
+    string target = toLowerCase(searchMeter);
+    bool found = false;
+
+    for (size_t i = 0; i < poems.size(); i++) {
+        if (toLowerCase(poems[i].PoeticMeter) == target) {
+            printPoem(poems[i]);
+            found = true;
+        }
+    }
+    if (!found) {
+        cout << "No poems found with this meter.\n";
+    }
+}
+
+void searchByRhyme(const vector<Poem>& poems) {
+    string searchRhyme = readText("Enter rhyme (Qafiyah) to search: ");
+    string target = toLowerCase(searchRhyme);
+    bool found = false;
+
+    for (size_t i = 0; i < poems.size(); i++) {
+        if (toLowerCase(poems[i].Rhyme) == target) {
+            printPoem(poems[i]);
+            found = true;
+        }
+    }
+    if (!found) {
+        cout << "No poems found with this rhyme.\n";
+    }
+}
+
+void displayMuallaqat(const vector<Poem>& poems) {
+    bool found = false;
+    cout << "\n--- All Mu'allaqat ---\n";
+    for (size_t i = 0; i < poems.size(); i++) {
+        if (poems[i].IsItMuallaqat == true) {
+            printPoem(poems[i]);
+            found = true;
+        }
+    }
+    if (!found) {
+        cout << "No Mu'allaqat found in the list.\n";
+    }
+}
+
+
+
 int main(){
     vector<Poem> poems;
     int choice;
@@ -84,3 +171,5 @@ int main(){
     } while(choice!=0);
     return 0;
 }
+
+
