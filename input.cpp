@@ -159,17 +159,6 @@ void displayMuallaqat(const vector<Poem>& poems) {
 
 
 
-int main(){
-    vector<Poem> poems;
-    int choice;
-    do{
-        cout<<"\n1. Add poem \n2. Display all\n0.Exit\n";
-        choice=readInt("Your choice: " ,0,2);
-        if(choice==1)
-            addPoem(poems);
-            else if(choice==2) displayAllPoems(poems);
-    } while(choice!=0);
-    return 0;
-}
+
 
 

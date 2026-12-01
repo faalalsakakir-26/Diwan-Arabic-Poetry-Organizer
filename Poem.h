@@ -90,7 +90,7 @@ switch(memorizationStatus){
 }}
 };
 
-bool comparePoems(const Poem& a, const Poem& b){
+inline bool comparePoems(const Poem& a, const Poem& b){
 if(a.era != b.era)
     return a.era < b.era;
 else 
@@ -98,7 +98,7 @@ else
 
 }
 
-void sortPoems(vector<Poem>& poems){
+inline void sortPoems(vector<Poem>& poems){
     sort(poems.begin(),poems.end(),comparePoems);
 
 }
